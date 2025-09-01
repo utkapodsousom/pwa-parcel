@@ -1,13 +1,451 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parcel Vanilla App</title>
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <h1>Parcel Vanilla App</h1>
-    <p>Edit <code>src/index.html</code> to get started!</p>
-  </body>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parcel Vanilla App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark:bg-[#202020] bg-white w-full h-screen">
+  <div class="app-wrapper max-w-md w-full m-auto relative h-full">
+    <button class="w-[40px] h-[40px] bg-[#303030] rounded-full absolute right-[20px] top-[16px] z-20 group"
+      id="menuButton">
+      <span
+        class="w-[20px] h-0.5 bg-white absolute left-1/2 -translate-x-1/2 -translate-y-1 transition-transform duration-300 ease-in-out group-[.open]:rotate-45 group-[.open]:translate-y-0"></span>
+      <span
+        class="w-[20px] h-0.5 bg-white absolute left-1/2 -translate-x-1/2 translate-y-1 transition-transform duration-300 ease-in-out group-[.open]:-rotate-45 group-[.open]:-translate-y-0"></span>
+    </button>
+    <div
+      class="app-header h-[72px] w-full absolute left-0 top-0 flex items-center px-[20px] py-[16px] z-10 backdrop-blur-[100px] bg-white/10 dark:bg-[#202020]/10">
+      <h1 class="font-bold text-2xl dark:text-white text-[#101010]">Logo</h1>
+      <div class="app-header-right inline-flex ml-auto items-center gap-[20px] pr-[60px]">
+        <button
+          class="w-[40px] h-[40px] bg-[#303030] rounded-full flex items-center justify-center relative group notify">
+          <span
+            class="w-[8px] h-[8px] rounded-full bg-[#FF6363] border-2 border-white absolute left-5.5 top-2.5 invisible group-[.notify]:visible"></span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M14.6666 16.4444V17.3333C14.6666 18.8061 13.4727 20 12 20C10.5272 20 9.3333 18.8061 9.3333 17.3333V16.4444M14.6666 16.4444H9.3333M14.6666 16.4444H17.8582C18.1982 16.4444 18.369 16.4444 18.5067 16.398C18.7697 16.3093 18.9755 16.1028 19.0642 15.8398C19.1108 15.7016 19.1108 15.5302 19.1108 15.1875C19.1108 15.0375 19.1107 14.9626 19.0989 14.8911C19.0768 14.7559 19.0243 14.6279 18.9445 14.5166C18.9023 14.4579 18.8486 14.4042 18.7429 14.2985L18.3967 13.9523C18.285 13.8405 18.2222 13.689 18.2222 13.531V10.2222C18.2222 6.78578 15.4364 3.99999 12 4C8.56353 4.00001 5.77774 6.78579 5.77774 10.2222V13.5311C5.77774 13.689 5.71485 13.8405 5.60314 13.9523L5.25691 14.2985C5.15086 14.4045 5.09778 14.4578 5.05552 14.5167C4.97566 14.6279 4.92276 14.7559 4.90059 14.8911C4.88885 14.9626 4.88885 15.0375 4.88885 15.1875C4.88885 15.5302 4.88885 15.7015 4.93548 15.8398C5.02419 16.1028 5.2309 16.3093 5.49389 16.398C5.63157 16.4444 5.80176 16.4444 6.14179 16.4444H9.3333"
+              stroke="white" stroke-width="1.77778" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="drawer z-10">
+      <input id="app-side-menu" type="checkbox" class="drawer-toggle" />
+      <div class="drawer-side">
+        <label for="app-side-menu" aria-label="close sidebar"
+          class="drawer-overlay backdrop-blur-[100px] bg-[oklch(70.9% 0.01 56.259)/10]"></label>
+        <div class="menu min-h-full w-full p-0">
+          <div class="menu-inner mx-auto max-w-[360px] w-full py-[16px] px-[20px]">
+            <label class="toggle toggle-xl h-[40px] w-[80px] p-[2px] border-none rounded-full">
+              <input type="checkbox" class="themeSwitch" />
+              <svg aria-label="enabled" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <g fill="#fff">
+                  <path
+                    d="M20.9955 11.7115L21.7451 11.6879C21.7378 11.4554 21.623 11.2395 21.4345 11.1034C21.246 10.9673 21.0049 10.9263 20.782 10.9925L20.9955 11.7115ZM12.2885 3.00454L13.0075 3.21798C13.0737 2.99505 13.0327 2.75403 12.8966 2.56549C12.7605 2.37695 12.5446 2.26223 12.3121 2.25491L12.2885 3.00454ZM20.782 10.9925C20.2182 11.1599 19.6203 11.25 19 11.25V12.75C19.7663 12.75 20.508 12.6385 21.2089 12.4305L20.782 10.9925ZM19 11.25C15.5482 11.25 12.75 8.45178 12.75 5H11.25C11.25 9.28021 14.7198 12.75 19 12.75V11.25ZM12.75 5C12.75 4.37972 12.8401 3.78181 13.0075 3.21798L11.5695 2.79109C11.3615 3.49201 11.25 4.23365 11.25 5H12.75ZM12 3.75C12.0887 3.75 12.177 3.7514 12.2649 3.75417L12.3121 2.25491C12.2085 2.25164 12.1044 2.25 12 2.25V3.75ZM3.75 12C3.75 7.44365 7.44365 3.75 12 3.75V2.25C6.61522 2.25 2.25 6.61522 2.25 12H3.75ZM12 20.25C7.44365 20.25 3.75 16.5563 3.75 12H2.25C2.25 17.3848 6.61522 21.75 12 21.75V20.25ZM20.25 12C20.25 16.5563 16.5563 20.25 12 20.25V21.75C17.3848 21.75 21.75 17.3848 21.75 12H20.25ZM20.2458 11.7351C20.2486 11.823 20.25 11.9113 20.25 12H21.75C21.75 11.8956 21.7484 11.7915 21.7451 11.6879L20.2458 11.7351Z" />
+                </g>
+              </svg>
+              <svg aria-label="disabled" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" stroke="#101010" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M20 12H21" stroke="#101010" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M3 12H4" stroke="#101010" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M12 20L12 21" stroke="#101010" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M12 3L12 4" stroke="#101010" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M17.6569 17.6569L18.364 18.364" stroke="#101010" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M5.63605 5.63605L6.34315 6.34315" stroke="#101010" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M6.34314 17.6569L5.63603 18.364" stroke="#101010" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M18.364 5.63605L17.6568 6.34315" stroke="#101010" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </label>
+            <ul class="menu gap-[40px] px-0 mt-[20px]">
+              <li><a href="#"
+                  class="link p-0 text-[24px] text-[#101010] dark:text-white font-bold no-underline">Reviews</a></li>
+              <li><a href="#"
+                  class="link p-0 text-[24px] text-[#101010] dark:text-white font-bold no-underline">Reviews</a></li>
+              <li><a href="#"
+                  class="link p-0 text-[24px] text-[#101010] dark:text-white font-bold no-underline">Reviews</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pages flex flex-col grow h-full pb-[72px] relative z-1">
+      <div id="home" class="page h-full overflow-auto">
+        <div class="mt-[72px]"></div>
+        <div class="page-wrapper flex flex-col py-[10px] px-[20px]">
+          <div class="home-greeting flex flex-col items-center">
+            <h4 class="text-[24px] dark:text-white text-[#202020] font-bold my-[10px]">Hello!</h4>
+            <p class="text-[16px] dark:text-white text-[#202020]">Today is <span class="font-bold">07/04/2025</span></p>
+          </div>
+          <h2 class="text-center mt-[20px] dark:text-white text-[#202020] font-bold text-[20px]">Welcome to {{ platform_name }} world!
+          </h2>
+          <div class="hts flex flex-col gap-[10px] my-[20px]">
+            <div class="dark:bg-[#101010] bg-[#e8e8e8] rounded-[24px] p-[20px] min-h-[300px] flex flex-col">
+              <h3 class="font-bold text-[36px] dark:text-white text-black uppercase tracking-[1%] leading-[1.4]">How to <span
+                  class="block bg-gradient-to-r from-[#F2A19E] to-[#8A2DFF] bg-clip-text text-transparent">start
+                  earning</span></h3>
+              <div class="flex flex-col gap-[10px] items-center mt-auto">
+                <p class="dark:text-[#B2B2B2] text-[#202020] text-[16px]">Scroll Down</p>
+                <button
+                  class="scrollDown w-[40px] h-[40px] bg-[#303030] rounded-full flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="#fff" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="dark:bg-[#101010] bg-[#e8e8e8] rounded-[24px] px-[20px] py-[40px] min-h-[300px] flex flex-col">
+              <p class="dark:text-[#272727] text-[#d3d3d3] text-[24px] font-[600] flex">Step<span
+                  class="inline-flex text-[144px] font-bold ml-auto -mt-[30px]">01</span></p>
+              <h4
+                class="font-bold text-[24px] bg-gradient-to-r from-[#F2A19E] to-[#8A2DFF] bg-clip-text text-transparent uppercase mt-auto">
+                Register</h4>
+              <p class="text-[16px] dark:text-[#B2B2B2] text-[#202020] leading-[1.125] mt-[10px]">Enter your details to create an account.
+                But hurry, only a few sports are left!</p>
+            </div>
+            <div class="dark:bg-[#101010] bg-[#e8e8e8] rounded-[24px] px-[20px] py-[40px] min-h-[300px] flex flex-col">
+              <p class="dark:text-[#272727] text-[#d3d3d3] text-[24px] font-[600] flex">Step<span
+                  class="inline-flex text-[144px] font-bold ml-auto -mt-[30px]">02</span></p>
+              <h4
+                class="font-bold text-[24px] bg-gradient-to-r from-[#F2A19E] to-[#8A2DFF] bg-clip-text text-transparent uppercase mt-auto">
+                Invest</h4>
+              <p class="text-[16px] dark:text-[#B2B2B2] text-[#202020] leading-[1.125] mt-[10px]">Enter your details to create an account.
+                But hurry, only a few sports are left!</p>
+            </div>
+            <div class="dark:bg-[#101010] bg-[#e8e8e8] rounded-[24px] px-[20px] py-[40px] min-h-[300px] flex flex-col">
+              <p class="dark:text-[#272727] text-[#d3d3d3] text-[24px] font-[600] flex">Step<span
+                  class="inline-flex text-[144px] font-bold ml-auto -mt-[30px]">03</span></p>
+              <h4
+                class="font-bold text-[24px] bg-gradient-to-r from-[#F2A19E] to-[#8A2DFF] bg-clip-text text-transparent uppercase mt-auto">
+                Earn</h4>
+              <p class="text-[16px] dark:text-[#B2B2B2] text-[#202020] leading-[1.125] mt-[10px]">Enter your details to create an account.
+                But hurry, only a few sports are left!</p>
+            </div>
+          </div>
+          <div class="form-wrapper">
+            <div class="bg-linear-to-r from-[#F2A19E] to-[#8A2DFF] p-[10px] pb-[30px] rounded-t-[20px]">
+              <p class="text-[16px] dark:text-white text-center leading-[1.14]">Available Spaces<span
+                  class="block text-[34px] font-bold">10</span></p>
+            </div>
+            <!-- form placement -->
+          </div>
+          <div class="profit p-[20px] dark:bg-[#101010] bg-[#e8e8e8] rounded-[24px]">
+            <h2 class="dark:text-white text-[#202020] text-[24px] font-bold mb-[10px] uppercase">PROFITABLE SCENARIOUS AND SUCCESS
+              RATES</h2>
+            <p class="dark:text-[#b2b2b2] text-[#242424] text-[14px]">{_offer_value:brand} uses artificial intelligence to identify
+              only profitable trades and provides you with accurate statistics.</p>
+            <div class="flex flex-col gap-[10px] my-[20px]">
+              <div class="dark:bg-[#202020] bg-white rounded-[100px] py-[14px] px-[20px] flex flex-row items-center justify-between">
+                <div class="inline-flex flex-col justify-center gap-[4px]">
+                  <p class="dark:text-white text-[#202020] text-[14px] leading-[1.14]">Amazon.com</p>
+                  <span class="dark:text-[#b2b2b2] text-[#242424] text-[10px]">AMZN</span>
+                </div>
+                <div class="inline-flex flex-col justify-center items-end gap-[4px]">
+                  <p class="dark:text-white text-[#202020] text-[14px] leading-[1.14] mb-[10px]">17-29 mar</p>
+                  <p class="trend-indicator bull group trend-up relative pl-[24px]"><span
+                      class="text-[14px] group-[.trend-up]:text-[#ACF535]">(+4%)</span></p>
+                </div>
+              </div>
+              <div class="dark:bg-[#202020] bg-white rounded-[100px] py-[14px] px-[20px] flex flex-row items-center justify-between">
+                <div class="inline-flex flex-col justify-center gap-[4px]">
+                  <p class="dark:text-white text-[#202020] text-[14px] leading-[1.14]">Amazon.com</p>
+                  <span class="dark:text-[#b2b2b2] text-[#242424] text-[10px]">AMZN</span>
+                </div>
+                <div class="inline-flex flex-col justify-center items-end gap-[4px]">
+                  <p class="dark:text-white text-[#202020] text-[14px] leading-[1.14] mb-[10px]">17-29 mar</p>
+                  <p class="trend-indicator bull group trend-up relative pl-[24px]"><span
+                      class="text-[14px] group-[.trend-up]:text-[#ACF535]">(+4%)</span></p>
+                </div>
+              </div>
+            </div>
+            <button
+              class="rounded-full py-[16px] flex justify-center items-center w-full bg-linear-to-r from-[#F2A19E] to-[#8A2DFF]">
+              <span class="font-bold text-[14px] text-white leading-[1.42]">Make Money</span>
+            </button>
+          </div>
+          <div class="faq my-[20px] flex flex-col gap-[10px]">
+            <div class="collapse collapse-arrow dark:bg-[#101010] bg-[#e8e8e8] rounded-[24px]">
+              <input type="radio" name="faq" checked="checked" />
+              <div class="collapse-title font-bold text-[16px] dark:text-white text-[#202020] flex items-center">How do I create an
+                account?</div>
+              <div class="collapse-content text-[16px] dark:text-white text-[#242424]">Click the "Sign Up" button in the top right corner and follow
+                the registration process.</div>
+            </div>
+            <div class="collapse collapse-arrow dark:bg-[#101010] bg-[#e8e8e8] rounded-[24px]">
+              <input type="radio" name="faq" />
+              <div class="collapse-title font-bold text-[16px] dark:text-white text-[#202020] flex items-center">How do I create an
+                account?</div>
+              <div class="collapse-content text-[16px] dark:text-white text-[#242424]">Click the "Sign Up" button in the top right corner and follow
+                the registration process.</div>
+            </div>
+            <div class="collapse collapse-arrow dark:bg-[#101010] bg-[#e8e8e8] rounded-[24px]">
+              <input type="radio" name="faq" />
+              <div class="collapse-title font-bold text-[16px] dark:text-white text-[#202020] flex items-center">How do I create an
+                account?</div>
+              <div class="collapse-content text-[16px] dark:text-white text-[#242424]">Click the "Sign Up" button in the top right corner and follow
+                the registration process.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="reviews" class="page h-full overflow-auto">
+        <div class="mt-[72px]"></div>
+        <div class="page-wrapper flex flex-col py-[10px] px-[20px] overflow-auto">
+          <h2 class="dark:text-white text-[#202020] text-[24px] font-bold text-center mb-[20px]">Reviews</h2>
+          <div class="flex flex-col gap-[10px]">
+            <div class="dark:bg-[#363636] bg-[#e8e8e8] rounded-[20px] p-[20px]">
+              <div class="flex flex-row items-center justify-between">
+                <div class="inline-flex flex-row items-center">
+                  <div class="avatar rounded-full overflow-hidden">
+                    <img src="./images/chat-avatar.jpg" alt="">
+                  </div>
+                  <p class="text-[14px] dark:text-white text-[#202020] ml-[10px] font-normal">Fiona Gallagher</p>
+                </div>
+                <div class="rating rating-sm gap-[5px]">
+                  <input
+                    class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100" />
+                  <input
+                    class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100" />
+                  <input
+                    class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100" />
+                  <input
+                    class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100" />
+                  <input class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100"
+                    checked />
+                </div>
+              </div>
+              <p class="leading-[1.5] dark:text-white text-[#242424] text-[14px] mt-[20px]">I have never traded before, but
+                {_offer_value:brand} makes it so easy. I never thought I would say this since the crypto world can be so
+                complicated… but you do make it so easy to earn unimaginable amounts!</p>
+            </div>
+            <div class="bg-[#363636] rounded-[20px] p-[20px]">
+              <div class="flex flex-row items-center justify-between">
+                <div class="inline-flex flex-row items-center">
+                  <div class="avatar rounded-full overflow-hidden">
+                    <img src="./images/chat-avatar.jpg" alt="">
+                  </div>
+                  <p class="text-[14px] dark:text-white ml-[10px] font-normal">Sean Murphy</p>
+                </div>
+                <div class="rating rating-sm gap-[5px]">
+                  <input
+                    class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100" />
+                  <input
+                    class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100" />
+                  <input
+                    class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100" />
+                  <input
+                    class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100" />
+                  <input class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100"
+                    checked />
+                </div>
+              </div>
+              <p class="leading-[1.5] dark:text-white text-[14px] mt-[20px]">This is exactly what I've been waiting for!
+                Your educational support and high profiting system has got me hooked for life! Thank you so much</p>
+            </div>
+            <div class="bg-[#363636] rounded-[20px] p-[20px]">
+              <div class="flex flex-row items-center justify-between">
+                <div class="inline-flex flex-row items-center">
+                  <div class="avatar rounded-full overflow-hidden">
+                    <img src="./images/chat-avatar.jpg" alt="">
+                  </div>
+                  <p class="text-[14px] dark:text-white ml-[10px] font-normal">Liam Kelly</p>
+                </div>
+                <div class="rating rating-sm gap-[5px]">
+                  <input
+                    class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100" />
+                  <input
+                    class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100" />
+                  <input
+                    class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100" />
+                  <input
+                    class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100" />
+                  <input class="mask mask-star-2 bg-[#ff9900] bg-gradient-to-r from-[#ff9900] to-[#ffe600] opacity-100"
+                    checked />
+                </div>
+              </div>
+              <p class="leading-[1.5] dark:text-white text-[14px] mt-[20px]">On my first day, I’ve made over 900 Pounds
+                so I can truly say… Finally, I found something that delivers great results!</p>
+            </div>
+          </div>
+          <div class="carousel carousel-center rounded-box">
+            <div class="carousel-item">
+              <img src="./images/photo-1559703248-dcaaec9fab78.webp" alt="Pizza" />
+            </div>
+            <div class="carousel-item">
+              <img
+                src="./images/photo-1565098772267-60af42b81ef2.webp"
+                alt="Pizza" />
+            </div>
+            <div class="carousel-item">
+              <img
+                src="./images/photo-1572635148818-ef6fd45eb394.webp"
+                alt="Pizza" />
+            </div>
+            <div class="carousel-item">
+              <img
+                src="./images/photo-1494253109108-2e30c049369b.webp"
+                alt="Pizza" />
+            </div>
+            <div class="carousel-item">
+              <img src="./images/photo-1550258987-190a2d41a8ba.webp" alt="Pizza" />
+            </div>
+            <div class="carousel-item">
+              <img src="./images/photo-1559181567-c3190ca9959b.webp" alt="Pizza" />
+            </div>
+            <div class="carousel-item">
+              <img
+                src="./images/photo-1601004890684-d8cbf643f5f2.webp"
+                alt="Pizza" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="support" class="page">
+        <div class="mt-[72px]"></div>
+        <h2>Support Page</h2>
+      </div>
+    </div>
+    <div class="app-footer bg-white dark:bg-black rounded-t-[20px] h-[74px] absolute bottom-0 left-0 w-full z-1">
+      <div class="app-footer-inner flex items-center justify-between px-[40px] py-[10px]">
+        <button data-tab="reviews" class="app-footer-btn group inline-flex flex-col items-center"><svg width="25" height="24"
+            viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+            class="group-[.current]:stroke-[url(#hover)] dark:stroke-white stroke-[#202020]">
+            <defs>
+              <linearGradient id="hover">
+                <stop offset="0%" stop-color="#F2A19E" />
+                <stop offset="100%" stop-color="#8A2DFF" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M12.5 20.9999C17.4706 20.9999 21.5 16.9705 21.5 11.9999C21.5 7.02938 17.4706 2.99994 12.5 2.99994C7.52944 2.99994 3.5 7.02938 3.5 11.9999C3.5 13.4876 3.86093 14.8909 4.5 16.1271L3.5 20.9999L8.3728 19.9999C9.60904 20.639 11.0124 20.9999 12.5 20.9999Z"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M15.5002 9.99994L11.5002 13.9999L9.50024 11.9999" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          <span class="dark:text-white text-[#202020] mt-[4px] leading-[1.42]">Reviews</span></button>
+        <button data-tab="home" class="app-footer-btn group current inline-flex flex-col items-center"><svg width="24"
+            height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+            class="group-[.current]:fill-[url(#hover)] group-[.current]:stroke-none fill-none dark:stroke-white stroke-[#202020]">
+            <defs>
+              <linearGradient id="hover">
+                <stop offset="0%" stop-color="#F2A19E" />
+                <stop offset="100%" stop-color="#8A2DFF" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M12 3C12.7017 3 13.3872 3.21011 14.3135 3.74121C15.0276 4.15066 15.835 4.72064 16.8623 5.47754L17.9678 6.29785C18.8257 6.93682 19.4217 7.38187 19.8633 7.76953C20.2938 8.14748 20.5215 8.42391 20.668 8.69922C20.9735 9.27335 21 9.93275 21 11.9512V13.4424L20.9971 14.8662C20.9884 16.1806 20.9551 17.1801 20.8291 17.9824C20.6684 19.0052 20.3763 19.5675 19.8857 19.9873C19.3726 20.4264 18.6482 20.7028 17.3721 20.8496C16.081 20.9981 14.3813 21 12 21C9.6187 21 7.91895 20.9981 6.62793 20.8496C5.35177 20.7028 4.62736 20.4264 4.11426 19.9873C3.6237 19.5675 3.33161 19.0052 3.1709 17.9824C3.00284 16.9127 3 15.4923 3 13.4424V11.9512L3.00879 10.6719C3.03067 9.60833 3.10293 9.12976 3.33203 8.69922C3.47853 8.42391 3.70623 8.14748 4.13672 7.76953C4.35744 7.57575 4.61645 7.36736 4.92773 7.12793L6.03223 6.29785C7.61608 5.11817 8.73437 4.28717 9.68652 3.74121C10.6128 3.21011 11.2983 3 12 3Z"
+              stroke-width="2" />
+          </svg>
+          <span class="dark:text-white text-[#202020] mt-[4px] leading-[1.42]">Home</span></button>
+          </button>
+        <button data-tab="support" class="app-footer-btn group inline-flex flex-col items-center"><svg width="25" height="24"
+            viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+            class="group-[.current]:stroke-[url(#hover)] dark:stroke-white stroke-[#202020]">
+            <defs>
+              <linearGradient id="hover">
+                <stop offset="0%" stop-color="#F2A19E" />
+                <stop offset="100%" stop-color="#8A2DFF" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M9.83814 15.9905C12.9946 15.8151 15.5 13.2003 15.5 10C15.5 6.68629 12.8137 4 9.5 4C6.18629 4 3.5 6.68629 3.5 10C3.5 11.1807 3.84094 12.2817 4.42989 13.21L4.00586 14.482L4.00518 14.4839C3.84278 14.9711 3.76154 15.2149 3.81938 15.3771C3.86979 15.5184 3.98169 15.6299 4.12305 15.6803C4.28472 15.7379 4.52675 15.6573 5.01069 15.4959L5.01758 15.4939L6.29004 15.0698C7.2183 15.6588 8.31935 15.9998 9.50006 15.9998C9.61352 15.9998 9.72624 15.9967 9.83814 15.9905ZM9.83814 15.9905C9.83822 15.9907 9.83806 15.9902 9.83814 15.9905ZM9.83814 15.9905C10.6591 18.3259 12.8841 20.0002 15.5001 20.0002C16.6808 20.0002 17.7817 19.6588 18.7099 19.0698L19.982 19.4939L19.9845 19.4944C20.4717 19.6567 20.7158 19.7381 20.878 19.6803C21.0194 19.6299 21.1299 19.5184 21.1803 19.3771C21.2382 19.2146 21.1572 18.9706 20.9943 18.4821L20.5703 17.21L20.7123 16.9746C21.2138 16.0979 21.4995 15.0823 21.4995 14C21.4995 10.6863 18.8137 8 15.5 8L15.2754 8.00414L15.1621 8.00967"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="dark:text-white text-[#202020] mt-[4px] leading-[1.42]">Support</span></button>
+          </button>
+      </div>
+    </div>
+    <!-- TODO: remove hidden -->
+    <div class="hidden overlay absolute left-0 top-0 w-full h-full bg-[rgba(0, 0, 0, 0.2)] glass z-5"></div>
+    <!-- TODO: remove hidden -->
+    <div
+      class="hidden chat-window absolute bottom-0 left-0 w-full flex flex-col h-[80vh] rounded-t-[20px] dark:bg-[#101010] overflow-hidden z-10">
+      <div class="chat-window-top py-[10px] px-[20px] flex items-center">
+        <div class="chat-window-operator flex flex-row items-center gap-[10px]">
+          <div class="avatar w-[40px] rounded-full relative">
+            <img src="./images/chat-avatar.jpg" class="w-full h-full rounded-full" alt="">
+            <span
+              class="w-[8px] h-[8px] rounded-full border-1 bg-[#ACF535] border-white absolute bottom-1 right-1 z-1"></span>
+          </div>
+          <p class="text-[16px] font-bold dark:text-white">Operator</p>
+        </div>
+        <button class="w-[24px] h-[24px] ml-auto">
+          <svg class="w-6 h-6 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+            height="24" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M6 18 17.94 6M18 18 6.06 6" />
+          </svg>
+        </button>
+      </div>
+      <div class="chat-window-messages flex flex-col justify-end p-[20px] gap-[20px] grow overflow-hidden">
+        <div class="chat-inner flex flex-col gap-[20px] overflow-auto">
+          <div
+            class="message-start flex gap-[10px] bg-[#202020] py-[10px] px-[14px] rounded-t-[20px] rounded-br-[20px]">
+            <div class="chat-image avatar">
+              <div class="avatar w-[24px] rounded-full">
+                <img alt="Tailwind CSS chat bubble component"
+                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" />
+              </div>
+            </div>
+            <div class="leading-5.5">It was said that you would, destroy the Sith, not join them. Lorem ipsum dolor sit
+              amet, consectetur adipisicing elit. Dolor qui itaque doloremque aliquam sint perspiciatis doloribus odio
+              dolorem mollitia? Eius!</div>
+          </div>
+          <div
+            class="message-end flex gap-[10px] bg-linear-to-r from-[#F2A19E] to-[#8A2DFF] py-[10px] px-[14px] rounded-t-[20px] rounded-bl-[20px]">
+            <div class="leading-5.5">It was said that you would, destroy the Sith, not join them. Lorem ipsum dolor sit
+              amet, consectetur adipisicing elit. Dolor qui itaque doloremque aliquam sint perspiciatis doloribus odio
+              dolorem mollitia? Eius!</div>
+          </div>
+          <div
+            class="message-start flex gap-[10px] bg-[#202020] py-[10px] px-[14px] rounded-t-[20px] rounded-br-[20px]">
+            <div class="chat-image avatar">
+              <div class="avatar w-[24px] rounded-full">
+                <img alt="Tailwind CSS chat bubble component"
+                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" />
+              </div>
+            </div>
+            <div class="leading-5.5">It was said that you would, destroy the Sith, not join them. Lorem ipsum dolor sit
+              amet, consectetur adipisicing elit. Dolor qui itaque doloremque aliquam sint perspiciatis doloribus odio
+              dolorem mollitia? Eius!</div>
+          </div>
+          <div
+            class="message-end flex gap-[10px] bg-linear-to-r from-[#F2A19E] to-[#8A2DFF] py-[10px] px-[14px] rounded-t-[20px] rounded-bl-[20px]">
+            <div class="leading-5.5">It was said that you would, destroy the Sith, not join them. Lorem ipsum dolor sit
+              amet, consectetur adipisicing elit. Dolor qui itaque doloremque aliquam sint perspiciatis doloribus odio
+              dolorem mollitia? Eius!</div>
+          </div>
+          <div
+            class="message-start flex gap-[10px] bg-[#202020] py-[10px] px-[14px] rounded-t-[20px] rounded-br-[20px]">
+            <div class="chat-image avatar">
+              <div class="avatar w-[24px] rounded-full">
+                <img alt="Tailwind CSS chat bubble component"
+                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" />
+              </div>
+            </div>
+            <div class="leading-5.5">It was said that you would, destroy the Sith, not join them. Lorem ipsum dolor sit
+              amet, consectetur adipisicing elit. Dolor qui itaque doloremque aliquam sint perspiciatis doloribus odio
+              dolorem mollitia? Eius!</div>
+          </div>
+          <div
+            class="message-end flex gap-[10px] bg-linear-to-r from-[#F2A19E] to-[#8A2DFF] py-[10px] px-[14px] rounded-t-[20px] rounded-bl-[20px]">
+            <div class="leading-5.5">It was said that you would, destroy the Sith, not join them. Lorem ipsum dolor sit
+              amet, consectetur adipisicing elit. Dolor qui itaque doloremque aliquam sint perspiciatis doloribus odio
+              dolorem mollitia? Eius!</div>
+          </div>
+          <button
+            class="rounded-full py-[15px] flex justify-center items-center bg-linear-to-r from-[#F2A19E] to-[#8A2DFF]"><span
+              class="font-normal text-[14px] dark:text-white leading-none">Yes</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+
 </html>

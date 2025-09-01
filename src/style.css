@@ -1,8 +1,114 @@
+@import "tailwindcss";
+@import "./styles/_fonts.css";
+@plugin "daisyui";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --gradient-start: #F2A19E; 
+  --gradient-end: #8A2DFF;
+  --font-heading: "Poppins", sans-serif;
+  --font-main: "Kulim Park", sans-serif;
+  --icon-up: images/icons/icon-trend-up.svg;
+  --icon-down: images/icons/icon-trend-down.svg;
+}
+
 html {
-  color-scheme: light dark;
-  font-family: system-ui;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100%;
+  @apply select-none;
 }
+
+body {
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-(family-name:--font-heading);
+}
+
+h1 {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.app-footer-btn.current {
+
+}
+
+.app-footer-btn.current span {
+  @apply bg-linear-to-r from-[var(--gradient-start)] to-[var(--gradient-end)];
+  @apply bg-clip-text text-transparent;
+  @apply font-bold;
+}
+
+.message-start,
+.message-end {
+  @apply max-w-[90%];
+}
+
+.message-end {
+  @apply self-end;
+}
+
+.chat-inner {
+  scrollbar-width: thin;
+}
+
+.trend-indicator::before {
+  @apply content-[""];
+  @apply absolute left-0 top-1/2;
+  @apply w-[24px] h-[24px];
+  @apply -translate-y-[50%];
+  @apply bg-no-repeat bg-contain bg-center;
+}
+
+.trend-indicator.bear::before {
+  background-image: url(./images/icons/icon-trend-down.svg);
+}
+
+.trend-indicator.bull::before {
+  background-image: url(./images/icons/icon-trend-up.svg);
+}
+
+.toggle {
+  @apply bg-[#191919];
+
+  &::before {
+    @apply rounded-full shadow-none border-none w-[36px] h-[36px] bg-[#101010];
+  }
+
+  &:has(> input:checked) {
+    @apply bg-[#b2b2b2];
+
+    &::before {
+      @apply bg-[#fff];
+    }
+  }
+}
+
+.page {
+  display: none;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.3s ease;
+  position: absolute;
+}
+.page.active {
+  display: flex;
+  position: relative;
+  z-index: 1;
+}
+/* .toggle {
+  &::before {
+    @apply rounded-full border-0 shadow-none;
+  }
+} */
